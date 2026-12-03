@@ -79,7 +79,7 @@ pip install "tiebreak[llm,web,judge] @ git+https://github.com/mugil0095/tiebreak
 
 ## Real examples
 
-Reproducible runs on public data (AG News, SMS spam, SST-2). With scikit-learn models and a small local LLM the winner differs by task, and the LLM was eliminated early on two of them. With two hosted Gemini Flash-Lite models on AG News, tiebreak said the cheaper one could not be separated from the best and asked for more labels (see the picture above). See [`examples/`](examples/README.md) and the [sample reports](https://mugil0095.github.io/tiebreak/).
+Reproducible runs on public data (AG News, SMS spam, SST-2). With scikit-learn models and a small local LLM the winner differs by task, and the LLM was eliminated early on two of them. With two hosted Gemini Flash-Lite models on AG News, tiebreak said the cheaper one could not be separated from the best and asked for more labels (see the picture above). On SMS spam and SST-2 it recommended the cheaper Gemini 3.1 outright. See [`examples/`](examples/README.md) and the [sample reports](https://mugil0095.github.io/tiebreak/).
 
 ## Use it on your data
 

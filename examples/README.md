@@ -28,7 +28,7 @@ Task files: `agnews/`, `spam/`, `sentiment/`; candidates: `models.yaml`. All use
 ## Caveats
 
 - 300 rows is small, and every interval above is wide. One sample per task.
-- scikit-learn models use near-default settings on a TF-IDF text representation, trained on only a few hundred rows. The unweighted logistic regression predicts almost everything as "ham" on the imbalanced spam sample (0.467). A tuned baseline would do better.
+- scikit-learn models use near-default settings on a TF-IDF text representation, trained on only a few hundred rows. The unweighted logistic regression predicts every message as "ham" on the imbalanced spam sample (0.467). A tuned baseline would do better.
 - Only one small local LLM was tested. These runs say nothing about larger models.
 - The local LLM's cost is latency times a compute price per hour, so it is an estimate, not a bill.
 - Runs used a GTX 1650, so LLM latency (about 0.8 s median per call) is specific to that machine.
@@ -46,6 +46,29 @@ Two hosted models and a baseline on the same 300 AG News headlines (`examples/ge
 - **tiebreak's verdict was "inconclusive".** The logistic regression is clearly worse. Gemini 3.1 is about 20% cheaper, and its score is 0.038 below 3.5 (a separate paired bootstrap of the gap gives +0.016 to +0.063, against the 0.05 margin), so the data cannot confirm it is within the margin. tiebreak estimated about 876 more labelled examples to settle it and named 3.5 as the safe choice.
 - **The newer model wins where they differ.** The two disagree on 13 of 300 headlines; 3.5 is right on 12 of them.
 - **Caveats.** 300 rows, one task. Costs are the provider's list price for the tokens used (the free tier bills nothing). The free tier allows only 20 requests per day for Gemini 3 Flash, 3.6 Flash and 3.8 Flash, so they are not in this run; `examples/gemini/models-all.yaml` lists all five for a paid key.
+
+## Gemini Flash-Lite on SMS spam and SST-2 sentiment
+
+The same two Gemini models and the logistic regression on the other two 300-row samples (same `models.yaml`, with `--task examples/spam/task.yaml` or `examples/sentiment/task.yaml`):
+
+| SMS spam (37 of 300 are spam) | macro-F1 (95% CI) | Cost per 10,000 predictions | Median latency |
+|---|---|---|---|
+| Gemini 3.1 Flash-Lite | **0.854** [0.794, 0.905] | $0.1435 | 2.22 s |
+| Gemini 3.5 Flash-Lite | 0.776 [0.714, 0.833] | $0.1792 | 0.66 s |
+| Logistic regression | 0.467 [0.456, 0.477] | $0.00005 | 0.15 ms |
+
+- **On spam the cheaper model wins outright.** tiebreak recommended Gemini 3.1: it has the best score and is also cheaper than 3.5, so there is nothing to trade off. Both caught all 37 spam messages; the gap is false alarms, 24 of the 263 normal messages flagged as spam by 3.1 against 42 by 3.5. The two disagree on 20 messages and 3.1 is right on 19 of them.
+- **The newer model is not always better.** 3.5 scored higher on AG News; 3.1 scores higher here.
+- **The logistic regression answers "ham" for every message.** 0.467 is exactly the score of always answering "ham" on this sample.
+
+| SST-2 sentiment (152 of 300 positive) | macro-F1 (95% CI) | Cost per 10,000 predictions | Median latency |
+|---|---|---|---|
+| Gemini 3.1 Flash-Lite | **0.970** [0.950, 0.987] | $0.1363 | 2.13 s |
+| Gemini 3.5 Flash-Lite | 0.965 [0.943, 0.983] | $0.1705 | 0.85 s |
+| Logistic regression | 0.597 [0.541, 0.652] | $0.00004 | 0.12 ms |
+
+- **On sentiment the two Gemini models are tied, and the cheaper one is also the higher scorer.** tiebreak confirmed 3.5 is within the 0.05 margin and recommended 3.1. They differ on only 3 of 300 reviews (3.1 is right on 2, neither on the third); 3.5 once answered "neutral", which is not an allowed label and counts as wrong.
+- **Caveats.** One 300-row sample per task, and both datasets are old and public, so the models may have seen them in training. Costs are list price. The sentiment run hit the free tier's daily limit and was finished with `--resume`.
 
 ## Judge example (prompts only)
 
