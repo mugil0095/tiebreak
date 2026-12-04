@@ -74,7 +74,7 @@ tiebreak is not on PyPI; install it straight from GitHub:
 
 ```bash
 pip install "git+https://github.com/mugil0095/tiebreak.git"                                              # latest
-pip install "tiebreak[llm,web,judge] @ git+https://github.com/mugil0095/tiebreak.git@v0.3.0"   # a release, with extras
+pip install "tiebreak[llm,web,judge] @ git+https://github.com/mugil0095/tiebreak.git@v0.3.1"   # a release, with extras
 ```
 
 ## Real examples
