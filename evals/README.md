@@ -78,6 +78,33 @@ pool. 60 trials per dataset, margin 0.05.
 
 Per dataset numbers: [results_trained.json](results_trained.json).
 
+## The "N more labelled examples" hint
+
+When tiebreak cannot separate a cheaper model from the best, it says about how many more labelled examples would
+settle it. `hint_check.py` replays the fixed-model trials above, adds that many rows drawn at random from the same
+pool, lets tiebreak decide again, and grades the answer against the whole pool. Models trained on the sample were
+not tested.
+
+```bash
+python evals/hint_check.py --workers 6                # about 1 hour on an 8-thread laptop
+```
+
+705 inconclusive trials held 786 unsettled candidates. For 82 of them the report said "more than 100x the current
+data", which was not tested. For the other 704, both margins together:
+
+| The candidate's true gap to the best | Cases | Settled correctly | Still unsettled | Settled wrongly |
+|---|---|---|---|---|
+| Up to half the margin | 481 | 87% | 13% | 0% |
+| Over half the margin, still within it | 154 | 51% | 44% | 6% |
+| Over the margin | 69 | 81% | 19% | 0% |
+
+- **With the named number of rows, 4 in 5 cases settle** (563 of 704), and a settled case is right 98.4% of the
+  time. No candidate that was truly more than the margin behind was confirmed as tied.
+- **For close calls it is a coin flip.** Doubling the number helps little there: 58% correct instead of 51%.
+- **The number is often large.** The median was 1,131 extra rows at margin 0.02 and 503 at 0.05, on top of 300.
+
+Numbers per margin: [results_hint.json](results_hint.json).
+
 ## Limits
 
 - The candidates are TF-IDF classifiers, not LLMs. The decision code only sees labels and predictions, so it is
