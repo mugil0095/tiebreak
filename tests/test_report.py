@@ -100,6 +100,16 @@ def test_frontier_svg_handles_zero_cost_single_and_identical_points():
     assert frontier_svg([{"name": "n", "x": 1.0, "y": None, "lo": None, "hi": None, "highlight": False}]) == ""
 
 
+def test_frontier_svg_keeps_labels_inside_the_chart_and_apart():
+    svg = frontier_svg([{"name": "cheap", "x": 0.001, "y": 0.5, "lo": None, "hi": None, "highlight": False},
+                        {"name": "flash-lite-3.1", "x": 0.14, "y": 0.970, "lo": None, "hi": None, "highlight": True},
+                        {"name": "flash-lite-3.5", "x": 0.17, "y": 0.965, "lo": None, "hi": None, "highlight": True}])
+    labels = re.findall(r'<text x="[\d.]+" y="([\d.]+)"( text-anchor="end")? font-size="12" fill="#222">([^<]+)', svg)
+    assert [(name, bool(end)) for _, end, name in labels] == [
+        ("cheap", False), ("flash-lite-3.1", True), ("flash-lite-3.5", True)]
+    assert abs(float(labels[1][0]) - float(labels[2][0])) >= 14
+
+
 def test_null_scores_show_na_and_are_left_off_the_chart():
     d = copy.deepcopy(DATA)
     d["candidates"].append({**d["candidates"][1], "name": "dead", "status": "excluded", "note": "80% of calls failed",
