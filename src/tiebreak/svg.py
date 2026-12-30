@@ -44,6 +44,7 @@ def frontier_svg(points: list[dict]) -> str:
            f'<text x="{W / 2}" y="{H - 10}" text-anchor="middle" font-size="12" fill="#555">{escape(xlabel)}</text>',
            (f'<text x="14" y="{H / 2}" font-size="12" fill="#555" transform="rotate(-90 14 {H / 2})" '
             f'text-anchor="middle">score</text>')]
+    placed: list[tuple[float, float, float]] = []  # label boxes: left, right, baseline
     for p in pts:
         cx, cy = sx(p["x"]), sy(p["y"])
         color = "#0b7a5f" if p.get("highlight") else "#5b6b8c"
@@ -51,6 +52,15 @@ def frontier_svg(points: list[dict]) -> str:
             out.append(f'<line x1="{cx:.1f}" y1="{sy(p["lo"]):.1f}" x2="{cx:.1f}" y2="{sy(p["hi"]):.1f}" '
                        f'stroke="{color}" stroke-width="2"/>')
         out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="{color}"/>')
-        out.append(f'<text x="{cx + 9:.1f}" y="{cy - 8:.1f}" font-size="12" fill="#222">{escape(str(p["name"]))}</text>')
+        name = str(p["name"])
+        width = 7 * len(name)  # shortcut: estimated label width (no text measuring without scripts)
+        flip = cx + 9 + width > W
+        tx, ty = (cx - 9 if flip else cx + 9), cy - 8
+        left = tx - width if flip else tx
+        while any(left < r and left + width > l and abs(ty - y) < 14 for l, r, y in placed):
+            ty -= 14
+        placed.append((left, left + width, ty))
+        anchor = ' text-anchor="end"' if flip else ""
+        out.append(f'<text x="{tx:.1f}" y="{ty:.1f}"{anchor} font-size="12" fill="#222">{escape(name)}</text>')
     out.append("</svg>")
     return "".join(out)
