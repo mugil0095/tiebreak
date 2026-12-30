@@ -1,0 +1,124 @@
+{
+ "sample_rows": 300,
+ "trials": 500,
+ "cells": {
+  "margin=0.02": {
+   "comparisons": 525,
+   "with_a_number": 471,
+   "hint_quartiles": [
+    433,
+    1131,
+    3106
+   ],
+   "x1_settled": 379,
+   "x1_right_when_settled": 374,
+   "true gap up to half the margin, x1": {
+    "confirmed": 303,
+    "open": 46
+   },
+   "true gap up to half the margin, x2": {
+    "confirmed": 309,
+    "not run": 14,
+    "open": 26
+   },
+   "true gap over half the margin, x1": {
+    "open": 36,
+    "confirmed": 30,
+    "ruled out": 5
+   },
+   "true gap over half the margin, x2": {
+    "open": 34,
+    "confirmed": 36,
+    "not run": 1
+   },
+   "true gap over the margin, x1": {
+    "ruled out": 41,
+    "open": 10
+   },
+   "true gap over the margin, x2": {
+    "ruled out": 37,
+    "open": 10,
+    "not run": 4
+   }
+  },
+  "margin=0.05": {
+   "comparisons": 261,
+   "with_a_number": 233,
+   "hint_quartiles": [
+    169,
+    503,
+    1897
+   ],
+   "x1_settled": 184,
+   "x1_right_when_settled": 180,
+   "true gap up to half the margin, x1": {
+    "confirmed": 117,
+    "open": 15
+   },
+   "true gap up to half the margin, x2": {
+    "confirmed": 126,
+    "open": 5,
+    "not run": 1
+   },
+   "true gap over half the margin, x1": {
+    "confirmed": 48,
+    "open": 31,
+    "ruled out": 4
+   },
+   "true gap over half the margin, x2": {
+    "open": 26,
+    "confirmed": 51,
+    "not run": 4,
+    "ruled out": 2
+   },
+   "true gap over the margin, x1": {
+    "ruled out": 15,
+    "open": 3
+   },
+   "true gap over the margin, x2": {
+    "ruled out": 17,
+    "not run": 1
+   }
+  },
+  "both margins": {
+   "comparisons": 786,
+   "with_a_number": 704,
+   "hint_quartiles": [
+    286,
+    845,
+    2516
+   ],
+   "x1_settled": 563,
+   "x1_right_when_settled": 554,
+   "true gap up to half the margin, x1": {
+    "confirmed": 420,
+    "open": 61
+   },
+   "true gap up to half the margin, x2": {
+    "confirmed": 435,
+    "not run": 15,
+    "open": 31
+   },
+   "true gap over half the margin, x1": {
+    "open": 67,
+    "confirmed": 78,
+    "ruled out": 9
+   },
+   "true gap over half the margin, x2": {
+    "open": 60,
+    "confirmed": 87,
+    "not run": 5,
+    "ruled out": 2
+   },
+   "true gap over the margin, x1": {
+    "ruled out": 56,
+    "open": 13
+   },
+   "true gap over the margin, x2": {
+    "ruled out": 54,
+    "open": 10,
+    "not run": 5
+   }
+  }
+ }
+}
