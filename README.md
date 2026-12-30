@@ -114,6 +114,7 @@ Pricing, reasoning models, rate limits and resuming: [docs/usage.md](docs/usage.
 | Model prices and your run history (`tiebreak models`, `tiebreak history`) | [docs/judge.md](docs/judge.md#prices-and-history) |
 | Jupyter helper and the local web app | [docs/notebook-and-web-app.md](docs/notebook-and-web-app.md) |
 | How the decision is made and how it was validated | [docs/how-it-works.md](docs/how-it-works.md) |
+| How often the verdict is right on real data | [evals/README.md](evals/README.md) |
 | Safety switches and known limitations | [docs/safety-and-limits.md](docs/safety-and-limits.md) |
 
 ## How it decides
